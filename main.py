@@ -47,4 +47,30 @@ async def post_offers(context: ContextTypes.DEFAULT_TYPE):
     if not GROUP_CHAT_ID or not OFFERS:
         return
     offer = OFFERS[offer_index]
-    offer_index = (offer_index +
+    offer_index = (offer_index + 1) % len(OFFERS)
+    await context.bot.send_photo(
+        chat_id=GROUP_CHAT_ID, 
+        photo=offer["photo"], 
+        caption=offer["caption"], 
+        parse_mode='Markdown'
+    )
+
+async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    query = update.callback_query
+    await query.answer()
+    if query.data == "ultime_app":
+        await query.edit_message_text("📱 **Ultime App** in aggiornamento...")
+    elif query.data == "guide":
+        await query.edit_message_text("📖 **Guide** in arrivo...")
+
+def main():
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS, welcome_new_member))
+    from telegram.ext import CallbackQueryHandler
+    app.add_handler(CallbackQueryHandler(button_handler))
+    app.job_queue.run_repeating(post_offers, interval=1800, first=60)
+    print("✅ Bot avviato su Render!")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
