@@ -28,29 +28,18 @@ async def welcome_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
         await update.message.reply_text(text, reply_markup=InlineKeyboardMarkup(keyboard), parse_mode='Markdown')
 
-# ================== COMANDI OFFERTE ==================
 async def bbva_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_photo(photo="https://i.postimg.cc/K8kL5Y7S/buddybank50.jpg", caption="🟢 **BBVA - Bonus Benvenuto + Cashback!**\n\nCodice: `77660071736456`", parse_mode='Markdown')
+    await update.message.reply_text("🟢 **BBVA - Bonus Benvenuto + Cashback!**")
 
 async def isybank_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_photo(photo="https://example.com/isybank.jpg", caption="💰 **ISYBANK - 30€ Buono Amazon!**\n\nCodice: `YRIJMOSOA6`", parse_mode='Markdown')
+    await update.message.reply_text("💰 **ISYBANK - 30€ Buono Amazon!**")
 
 async def ing_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_photo(photo="https://example.com/ing.jpg", caption="🟠 **ING - 50€ Cashback!**\n\nCodice: `A5387A`", parse_mode='Markdown')
+    await update.message.reply_text("🟠 **ING - 50€ Cashback!**")
 
 async def buddybank_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_photo(photo="https://i.postimg.cc/K8kL5Y7S/buddybank50.jpg", caption="🟢 **BUDDYBANK - 50€ per te + 50€ per amico!**\n\nCodice: `B2601M4PVXG8A9`", parse_mode='Markdown')
+    await update.message.reply_text("🟢 **BUDDYBANK - 50€ per te + 50€ per amico!**")
 
-# ================== PULSANTI ==================
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
-    await query.answer()
-
-    if query.data == "ultime_app":
-        await query.edit_message_text("📱 **Ultime App disponibili:**\n\n• BBVA\n• ISYBANK\n• ING\n• BuddyBank\n\nUsa i comandi: /bbva /isybank /ing /buddybank")
-    elif query.data == "guide":
-        await query.edit_message_text("📖 **Guide disponibili:**\n\nScrivi il comando dell’app per vedere la guida dettagliata.")
-
-def main():
-    app = Application.builder().token(TOKEN).build()
-    app.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS,
+    await
