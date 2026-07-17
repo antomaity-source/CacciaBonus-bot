@@ -42,4 +42,24 @@ async def buddybank_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
-    await
+    await query.answer()
+    if query.data == "ultime_app":
+        await query.edit_message_text("📱 **Ultime App:** /bbva /isybank /ing /buddybank")
+    elif query.data == "guide":
+        await query.edit_message_text("📖 Scrivi il comando dell'offerta per la guida.")
+
+def main():
+    app = Application.builder().token(TOKEN).build()
+    app.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS, welcome_new_member))
+    app.add_handler(CommandHandler("bbva", bbva_command))
+    app.add_handler(CommandHandler("isybank", isybank_command))
+    app.add_handler(CommandHandler("ing", ing_command))
+    app.add_handler(CommandHandler("buddybank", buddybank_command))
+    from telegram.ext import CallbackQueryHandler
+    app.add_handler(CallbackQueryHandler(button_handler))
+    
+    print("✅ Bot avviato!")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
