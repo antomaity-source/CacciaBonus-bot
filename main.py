@@ -6,7 +6,6 @@ from telegram.ext import Application, MessageHandler, filters, ContextTypes
 TOKEN = os.environ.get("TOKEN")
 
 GROUP_CHAT_ID = None
-offer_index = 0
 
 OFFERS = [
     {
@@ -42,19 +41,6 @@ async def welcome_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
         await update.message.reply_text(text, reply_markup=InlineKeyboardMarkup(keyboard), parse_mode='Markdown')
 
-async def post_offers(context: ContextTypes.DEFAULT_TYPE):
-    global GROUP_CHAT_ID, offer_index
-    if not GROUP_CHAT_ID or not OFFERS:
-        return
-    offer = OFFERS[offer_index]
-    offer_index = (offer_index + 1) % len(OFFERS)
-    await context.bot.send_photo(
-        chat_id=GROUP_CHAT_ID, 
-        photo=offer["photo"], 
-        caption=offer["caption"], 
-        parse_mode='Markdown'
-    )
-
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
@@ -66,5 +52,12 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 def main():
     app = Application.builder().token(TOKEN).build()
     app.add_handler(MessageHandler(filters.StatusUpdate.NEW_CHAT_MEMBERS, welcome_new_member))
+    
     from telegram.ext import CallbackQueryHandler
-    app.add_handler(CallbackQueryHandler(button
+    app.add_handler(CallbackQueryHandler(button_handler))
+    
+    print("✅ Bot avviato su Render!")
+    app.run_polling()
+
+if __name__ == "__main__":
+    main()
