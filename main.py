@@ -29,16 +29,16 @@ async def welcome_new_member(update: Update, context: ContextTypes.DEFAULT_TYPE)
         await update.message.reply_text(text, reply_markup=InlineKeyboardMarkup(keyboard), parse_mode='Markdown')
 
 async def bbva_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("🟢 **BBVA - Bonus Benvenuto + Cashback!**")
+    await update.message.reply_text("🟢 **BBVA**\nBonus Benvenuto + Cashback\nCodice: 77660071736456")
 
 async def isybank_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("💰 **ISYBANK - 30€ Buono Amazon!**")
+    await update.message.reply_text("💰 **ISYBANK**\n30€ Buono Amazon\nCodice: YRIJMOSOA6")
 
 async def ing_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("🟠 **ING - 50€ Cashback!**")
+    await update.message.reply_text("🟠 **ING**\n50€ Cashback\nCodice: A5387A")
 
 async def buddybank_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("🟢 **BUDDYBANK - 50€ per te + 50€ per amico!**")
+    await update.message.reply_text("🟢 **BUDDYBANK**\n50€ per te + 50€ per amico\nCodice: B2601M4PVXG8A9")
 
 async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
@@ -46,7 +46,7 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if query.data == "ultime_app":
         await query.edit_message_text("📱 **Ultime App:** /bbva /isybank /ing /buddybank")
     elif query.data == "guide":
-        await query.edit_message_text("📖 Scrivi il comando dell'offerta per la guida.")
+        await query.edit_message_text("📖 Scrivi /bbva /isybank /ing /buddybank per la guida")
 
 def main():
     app = Application.builder().token(TOKEN).build()
